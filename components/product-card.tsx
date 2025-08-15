@@ -5,14 +5,22 @@ import React from "react";
 import IconButton from "./ui/icon-button";
 import { Expand, ShoppingCart } from "lucide-react";
 import Currency from "./ui/currency";
+import { useRouter } from "next/navigation";
 
 interface Props {
   data: Product;
 }
 
 const ProductCard = ({ data }: Props) => {
+  const router = useRouter();
+  const handleClick = () => {
+    router.push(`/product/${data?.id}`);
+  };
   return (
-    <div className="bg-white group cursor-pointer rounded-xl border p-3 space-y-4">
+    <div
+      onClick={handleClick}
+      className="bg-white group cursor-pointer rounded-xl border p-3 space-y-4"
+    >
       {/* Images and Actions */}
       <div className="aspect-square rounded-xl bg-gra-100 relative">
         <Image
